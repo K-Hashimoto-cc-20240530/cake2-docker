@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  # Webサーバー（PHP7.4 + Apache）の設定
+  web:
+    image: php:7.4-apache
+    command: /bin/sh -c "docker-php-ext-install pdo_mysql mysqli && apache2-foreground"
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - db
+
+  # データベース（MySQL5.7）の設定
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cake_db
+      MYSQL_USER: cake_user
+      MYSQL_PASSWORD: password
+    ports:
+      - "3306:3306"

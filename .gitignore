@@ -1,0 +1,9 @@
+# Docker関係の不要なファイル
+.env
+docker/db/data/
+
+# CakePHP2のキャッシュや一時ファイルを除外
+src/app/tmp/cache/
+src/app/tmp/logs/
+src/app/tmp/tests/
+src/app/tmp/sessions/
